@@ -1,0 +1,36 @@
+name: GhostLab CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Syntax Check & Server Tests (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: ["20", "22"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run JavaScript syntax checks
+        working-directory: code_base
+        run: |
+          node --check server.js
+          node --check app.js
+
+      - name: Run Node test suite
+        working-directory: code_base
+        run: npm test
