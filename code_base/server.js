@@ -22,6 +22,12 @@ const MIME_TYPES = {
   '.woff2': 'font/woff2'
 };
 
+/**
+ * HTTP server request handler for static file delivery and SPA fallback.
+ * @param {http.IncomingMessage} req - The HTTP request object.
+ * @param {http.ServerResponse} res - The HTTP response object.
+ * @returns {void}
+ */
 const server = http.createServer((req, res) => {
   let reqPath = req.url.split('?')[0];
   if (reqPath === '/') reqPath = '/index.html';
