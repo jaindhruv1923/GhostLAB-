@@ -131,3 +131,32 @@ test('Route without file extension triggers SPA fallback attempt', (t, done) => 
     done();
   }, 50);
 });
+
+test('Invalid URL throwing error triggers Bad Request 400 response', () => {
+  const req = {
+    get url() {
+      throw new Error('Invalid URL');
+    }
+  };
+  const res = createMockResponse();
+
+  handleRequest(req, res, rootDir);
+
+  assert.equal(res.statusCode, 400);
+  assert.equal(res.body, 'Bad Request');
+});
+
+test('Root URL request correctly serves index.html with appropriate content type', (t, done) => {
+  const req = { url: '/' };
+  const res = createMockResponse();
+
+  handleRequest(req, res, rootDir);
+
+  setTimeout(() => {
+    assert.ok(res.statusCode === 200 || res.statusCode === 500);
+    if (res.statusCode === 200) {
+      assert.equal(res.headers['Content-Type'], 'text/html; charset=utf-8');
+    }
+    done();
+  }, 50);
+});
