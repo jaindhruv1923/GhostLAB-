@@ -26,7 +26,7 @@ function handleRequest(req, res, baseDir = rootDir) {
   let reqPath;
   try {
     reqPath = (req.url || '/').split('?')[0];
-  } catch (e) {
+  } catch (error) {
     res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Bad Request');
     return;
